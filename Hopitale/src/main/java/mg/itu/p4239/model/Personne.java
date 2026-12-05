@@ -1,9 +1,6 @@
 package mg.itu.p4239.model;
 
-/**
- * Modele : une ligne de la table "personne".
- * Tout le monde (admin comme patient) est une personne ; le role distingue les deux.
- */
+
 public class Personne {
 
     public static final String ROLE_ADMIN = "ADMIN";

@@ -1,6 +1,33 @@
 # ETU004239
-Projet Mr Naina Sprint hopitale 
+Projet Mr Naina Sprint0 2026
 
-## Sprint 1 : CRUD PATIENT + QRCODE
-- CRUD patient avec un mot de passe en qrcode
 
+# creation du projet avec maven:
+directe :
+mvn archetype:generate "-DgroupId=com.passerelle" "-DartifactId=MonProjetFramework" "-DarchetypeArtifactId=maven-archetype-quickstart" "-DinteractiveMode=false"
+
+manuelle :
+mvn archetype:generate "-DarchetypeArtifactId=maven-archetype-quickstart"
+mvn archetype:generate
+groupId: com.passerelle
+artifactId: ETU004239
+version: 1.0-SNAPSHOT
+package: com.passerelle
+
+pour le test:
+mvn archetype:generate "-DgroupId=mg.itu" "-DartifactId=MonProjetTest" "-DarchetypeArtifactId=maven-archetype-webapp" "-DinteractiveMode=false"
+mvn archetype:generate "-DgroupId=mg.itu.p4239" "-DartifactId=Hopitale" "-DarchetypeArtifactId=maven-archetype-webapp" "-DinteractiveMode=false"
+
+autre cas:java -jar target/ETU004239-1.0-SNAPSHOT.jar
+
+installation du jar : mvn install:install-file "-Dfile=P:\Github\ETU004239\target\ETU004239.jar" "-DgroupId=com.passerelle" "-DartifactId=ETU004239" "-Dversion=1.0-SNAPSHOT" "-Dpackaging=jar"
+
+
+-changement de classe
+- demarrage de l'application web
+- premier appelle du servlet
+- contextlistener ou init (parcourir tout les classes dans le classepath de l'application web)
+- annotation controller (mg.ituxxx) alefa any anatiny .jar
+- verifier chaque annotation 
+
+retourner object de retoure

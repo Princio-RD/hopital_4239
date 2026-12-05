@@ -1,5 +1,7 @@
 package mg.itu.p4239.controller;
 
+import java.sql.SQLException;
+
 import com.passerelle.annotation.Controller;
 import com.passerelle.annotation.Role;
 import com.passerelle.annotation.Url;
@@ -11,12 +13,6 @@ import mg.itu.p4239.model.Personne;
 import mg.itu.p4239.service.DbErrors;
 import mg.itu.p4239.service.PatientService;
 
-import java.sql.SQLException;
-
-/**
- * Controleur : profil du patient connecte, et rien d'autre.
- * Le patient ne voit que sa propre fiche (idPersonne lu en session, jamais dans l'URL).
- */
 @Controller
 @Role(Personne.ROLE_PATIENT)
 public class ProfilController {
@@ -25,7 +21,16 @@ public class ProfilController {
 
     @Url("/profil")
     public ModelView profil(Session session) {
-        ModelView mv = new ModelView("profil");
+        return fiche(session, "profil");
+    }
+
+    @Url("/fiche-patient")
+    public ModelView fichePatient(Session session) {
+        return fiche(session, "patient-info");
+    }
+
+    private ModelView fiche(Session session, String vue) {
+        ModelView mv = new ModelView(vue);
         mv.addItem("utilisateur", session.get("nom"));
 
         Integer idPersonne = (Integer) session.get("idPersonne");
@@ -42,11 +47,8 @@ public class ProfilController {
             }
 
             mv.addItem("patient", patient);
-            mv.addItem("qr", service.qrCode(patient));
         } catch (SQLException e) {
             mv.addItem("error", "Connexion BDD impossible : " + DbErrors.describe(e));
-        } catch (Exception e) {
-            mv.addItem("error", "QR code impossible a generer : " + e.getMessage());
         }
         return mv;
     }

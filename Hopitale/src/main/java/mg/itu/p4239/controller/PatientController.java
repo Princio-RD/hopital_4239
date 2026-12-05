@@ -158,6 +158,7 @@ public class PatientController {
         }
 
         try {
+            mv.addItem("lien", service.lienQr(patient));
             mv.addItem("qr", service.qrCode(patient));
         } catch (Exception e) {
             mv.addItem("error", "QR code impossible a generer : " + e.getMessage());

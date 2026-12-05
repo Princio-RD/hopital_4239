@@ -14,8 +14,6 @@
         .card dl { text-align: left; display: grid; grid-template-columns: 8rem 1fr; gap: .3rem .6rem; margin: 0 0 1rem; }
         .card dt { color: #627d98; font-size: .9rem; }
         .card dd { margin: 0; font-size: .9rem; }
-        img { image-rendering: pixelated; border: 1px solid #d9e2ec; border-radius: 4px; }
-        .code { font-family: ui-monospace, monospace; letter-spacing: .12em; font-size: 1rem; margin-top: .6rem; }
         .error { padding: .6rem .8rem; background: #ffe3e3; border-left: 4px solid #e03131; }
     </style>
 </head>
@@ -37,11 +35,6 @@
             <dt>Telephone</dt><dd><c:out value="${patient.telephone}"/></dd>
             <dt>Adresse</dt><dd><c:out value="${patient.adresse}"/></dd>
         </dl>
-
-        <c:if test="${not empty qr}">
-            <img src="${qr}" width="240" height="240" alt="QR code de mon mot de passe"/>
-            <p class="code"><c:out value="${patient.mdp}"/></p>
-        </c:if>
     </div>
 </c:if>
 

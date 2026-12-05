@@ -16,6 +16,7 @@
         .card dd { margin: 0; font-size: .9rem; }
         img { image-rendering: pixelated; border: 1px solid #d9e2ec; border-radius: 4px; }
         .code { font-family: ui-monospace, monospace; letter-spacing: .12em; font-size: 1rem; margin-top: .6rem; }
+        .lien { font-size: .78rem; color: #486581; word-break: break-all; margin-top: .3rem; }
         .message { padding: .6rem .8rem; background: #e3f9e5; border-left: 4px solid #2f9e44; }
         .error { padding: .6rem .8rem; background: #ffe3e3; border-left: 4px solid #e03131; }
         .btn { display: inline-block; padding: .45rem .8rem; background: #0b6bcb; color: #fff;
@@ -46,6 +47,10 @@
     <c:if test="${not empty qr}">
         <img src="${qr}" width="240" height="240" alt="QR code du mot de passe"/>
         <p class="code"><c:out value="${patient.mdp}"/></p>
+        <%-- <c:if test="${not empty lien}">
+            <p class="lien">Le QR ouvre l'application depuis le reseau local :<br/>
+                <c:out value="${lien}"/></p>
+        </c:if> --%>
     </c:if>
 </div>
 

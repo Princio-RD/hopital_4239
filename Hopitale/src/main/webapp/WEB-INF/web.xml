@@ -7,11 +7,6 @@
 
     <display-name>Hopitale</display-name>
 
-    <!--
-        Toute la configuration du moteur (packageToScan, vues, BDD) vient du fragment
-        META-INF/web-fragment.xml de Passerelle : sous Tomcat, un <context-param>
-        declare ici ne remplace pas celui du fragment.
-    -->
 
     <!-- Encodage UTF-8 des formulaires (accents) -->
     <filter>

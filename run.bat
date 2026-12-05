@@ -16,8 +16,8 @@ timeout /t 3 /nobreak >nul
 
 REM ---------- 2. Supprimer l'ancien deploiement ----------
 echo === Nettoyage Tomcat ===
-rd /s /q "%TOMCAT_HOME%\webapps\TestOrigine" 2>nul
-del /q "%TOMCAT_HOME%\webapps\TestOrigine.war" 2>nul
+rd /s /q "%TOMCAT_HOME%\webapps\Hopitale" 2>nul
+del /q "%TOMCAT_HOME%\webapps\Hopitale.war" 2>nul
 
 REM ---------- 3. Rebuild le moteur ----------
 echo === Build Moteur ===
@@ -33,7 +33,8 @@ if errorlevel 1 (echo Echec web & pause & exit /b 1)
 
 REM ---------- 5. Copier le WAR dans Tomcat ----------
 echo === Deploiement Tomcat ===
-copy /y "%WEB_DIR%\target\TestOrigine.war" "%TOMCAT_HOME%\webapps\" >nul
+copy /y "%WEB_DIR%\target\Hopitale.war" "%TOMCAT_HOME%\webapps\" >nul
+if errorlevel 1 (echo Echec deploiement WAR & pause & exit /b 1)
 
 REM ---------- 6. Lancer Tomcat EN MODE CONSOLE ----------
 echo.
@@ -42,7 +43,7 @@ echo   Tomcat en mode console - Les logs s'affichent ci-dessous
 echo   Ctrl+C pour arreter
 echo ============================================================
 echo.
-echo "https://localhost:8084/TestOrigine/employe/form"
+echo "http://localhost:8084/Hopitale/login/form"
 set "CATALINA_HOME=C:\Program Files\Apache Software Foundation\Tomcat 11.0"
 set "CATALINA_BASE=C:\Program Files\Apache Software Foundation\Tomcat 11.0"
 

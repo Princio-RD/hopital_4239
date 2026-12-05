@@ -175,9 +175,14 @@ public class PatientService {
         return null;
     }
 
-    /** Le mot de passe sous forme de QR code (data URI). */
+    /** Lien de connexion du patient, accessible depuis le reseau local. */
+    public String lienQr(Patient patient) {
+        return UrlService.lienConnexion(patient.getTelephone(), patient.getMdp());
+    }
+
+    /** Le QR code (data URI) : il pointe vers l'URL de l'application sur le reseau local. */
     public String qrCode(Patient patient) throws WriterException {
-        return QrCodeService.dataUri(patient.getMdp(), 240);
+        return QrCodeService.dataUri(lienQr(patient), 300);
     }
 
     public static String nouveauMotDePasse() {
