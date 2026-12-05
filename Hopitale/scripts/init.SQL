@@ -22,3 +22,10 @@ CREATE TABLE IF NOT EXISTS patients (
 INSERT INTO personne (nom, prenom, telephone, mdp, role)
 VALUES ('Admin', 'admin', '0000000000', 'admin123', 'ADMIN')
 ON CONFLICT (telephone) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS maladie (
+    id SERIAL PRIMARY KEY,
+    libelle VARCHAR(20),
+    description VARCHAR(100)
+);
+

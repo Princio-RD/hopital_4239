@@ -1,18 +1,14 @@
 package mg.itu.p4239.controller;
 
+import java.io.IOException;
+
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 
-import java.io.IOException;
 
-/**
- * Force l'encodage UTF-8 de la requete et de la reponse.
- * Sans ce filtre, Tomcat decode le corps des formulaires en US-ASCII et rejette
- * les valeurs accentuees (HTTP 400 : "Character decoding failed").
- */
 public class EncodingFilter implements Filter {
 
     @Override

@@ -49,7 +49,7 @@ public class FrontController extends HttpServlet {
     protected void service(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String page = request.getRequestURI().substring(request.getContextPath().length());
+        String page = chemin(request);
         String key = request.getMethod().toUpperCase() + ":" + page;
 
         if (urlMappings.containsKey(key)) {
@@ -57,6 +57,24 @@ public class FrontController extends HttpServlet {
         } else {
             response.sendError(HttpServletResponse.SC_NOT_FOUND, "URL non mappee : " + key);
         }
+    }
+
+    /**
+     * Chemin de l'URL sans le contexte ni le parametre de session Tomcat
+     * (".../profil;jsessionid=ABC" -> "/profil"), sinon l'URL n'est pas mappee
+     * au premier appel d'un navigateur qui n'a pas encore de cookie.
+     */
+    private String chemin(HttpServletRequest request) {
+        String page = request.getServletPath();
+        if (page == null || page.isEmpty()) {
+            page = request.getRequestURI().substring(request.getContextPath().length());
+        }
+
+        int parametre = page.indexOf(';');
+        if (parametre >= 0) {
+            page = page.substring(0, parametre);
+        }
+        return page;
     }
 
     private void executeMapping(Mapping mapping, HttpServletRequest request,

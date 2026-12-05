@@ -1,27 +1,20 @@
 package mg.itu.p4239.service;
 
-import com.passerelle.database.Database;
-
-import mg.itu.p4239.model.Personne;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/**
- * Service : logique metier et acces a la base pour la table "personne".
- * Pas de DAO : le SQL est ecrit directement ici.
- */
+import com.passerelle.database.Database;
+
+import mg.itu.p4239.model.Personne;
+
+
 public class PersonneService {
 
     private static final String COLONNES =
             "id_personne, nom, prenom, adresse, telephone, mdp, role ";
 
-    /**
-     * Verifie un couple telephone / mot de passe.
-     * @return la personne (avec son role) ou null si les identifiants sont faux.
-     */
     public Personne login(String telephone, String mdp) throws SQLException {
         if (telephone == null || telephone.isBlank() || mdp == null || mdp.isBlank()) {
             return null;

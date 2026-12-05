@@ -1,9 +1,5 @@
 package mg.itu.p4239.model;
 
-/**
- * Modele : un patient = une ligne de "personne" + son identifiant dans "patients".
- * Le mot de passe (mdp) est genere par l'application et remis au patient sous forme de QR code.
- */
 public class Patient {
 
     private Integer idPatient;
